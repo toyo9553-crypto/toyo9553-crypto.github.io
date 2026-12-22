@@ -40,12 +40,8 @@ const scripts = [
 end`
   },
 ];
-    {
-    name: "ชื่อสคริปต์",
-    info: "อธิบายสั้น ๆ",
-    code: `วางโค้ดตรงนี้`
-  },
-// ===== จบส่วนที่ต้องแก้ =====
+  
+/ ===== จบส่วนที่ต้องแก้ =====
 
 const list = document.getElementById("list");
 function show(word) {
@@ -64,7 +60,7 @@ function show(word) {
         await navigator.clipboard.writeText(s.code);
         btn.textContent = "คัดลอกแล้ว";
       } catch {
-        getSelection().selectAllChildren(el.querySelector("code"));
+        ggetSelection).selectAllChildren(el.querySelector("code"));
         btn.textContent = "กดค้างเพื่อคัดลอก";
       }
     };
