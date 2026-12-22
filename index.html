@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>toto hub</title>
+<title>คลังสคริปต์ Roblox</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&display=swap');
 :root{color-scheme:light dark;--bg:#eaf2ff;--card:#fff;--ink:#14213d;--acc:#2457e6}
@@ -19,7 +19,7 @@ button{font:inherit;border:0;border-radius:8px;padding:10px 18px;background:var(
 </head>
 <body>
 <main>
-<h1>toto hub</h1>
+<h1>คลังสคริปต์ Roblox</h1>
 <input id="q" placeholder="ค้นหาสคริปต์" aria-label="ค้นหาสคริปต์">
 <div id="list"></div>
 </main>
@@ -29,7 +29,7 @@ const scripts = [
   {
     name: "ทักทาย",
     info: "พิมพ์ข้อความใน Output",
-    code: `loadstring(game:HttpGet(""))()`
+    code: `print("สวัสดีชาวโลก")`
   },
   {
     name: "บล็อกเปลี่ยนสี",
@@ -39,7 +39,8 @@ const scripts = [
   task.wait(1)
 end`
   },
-/ ===== จบส่วนที่ต้องแก้ =====
+];
+// ===== จบส่วนที่ต้องแก้ =====
 
 const list = document.getElementById("list");
 function show(word) {
@@ -58,7 +59,7 @@ function show(word) {
         await navigator.clipboard.writeText(s.code);
         btn.textContent = "คัดลอกแล้ว";
       } catch {
-        ggetSelection).selectAllChildren(el.querySelector("code"));
+        getSelection().selectAllChildren(el.querySelector("code"));
         btn.textContent = "กดค้างเพื่อคัดลอก";
       }
     };
