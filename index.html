@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คลังสคริปต์ Roblox</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&display=swap');
+:root{color-scheme:light dark;--bg:#eaf2ff;--card:#fff;--ink:#14213d;--acc:#2457e6}
+@media(prefers-color-scheme:dark){:root{--bg:#101a33;--card:#1a2747;--ink:#eef3ff;--acc:#7ea2ff}}
+body{margin:0;padding:20px;background:var(--bg);color:var(--ink);font-family:Mitr,sans-serif}
+main{max-width:640px;margin:auto}
+input{width:100%;box-sizing:border-box;padding:12px;border:2px solid var(--acc);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)}
+article{background:var(--card);border-radius:14px;padding:16px;margin-top:16px}
+h2{margin:0;font-size:1.15rem}
+pre{overflow-x:auto;padding:12px;background:var(--bg);border-radius:8px}
+button{font:inherit;border:0;border-radius:8px;padding:10px 18px;background:var(--acc);color:var(--bg);cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>คลังสคริปต์ Roblox</h1>
+<input id="q" placeholder="ค้นหาสคริปต์" aria-label="ค้นหาสคริปต์">
+<div id="list"></div>
+</main>
+<script>
+// ===== เพิ่มสคริปต์ใหม่ตรงนี้ (ก๊อปหนึ่งบล็อก { ... }, แล้วแก้) =====
+const scripts = [
+  {
+    name: "ทักทาย",
+    info: "พิมพ์ข้อความใน Output",
+    code: `print("สวัสดีชาวโลก")`
+  },
+  {
+    name: "บล็อกเปลี่ยนสี",
+    info: "ใส่ Script ไว้ใน Part",
+    code: `while true do
+  script.Parent.Color = Color3.fromHSV(math.random(), 1, 1)
+  task.wait(1)
+end`
+  },
+];
+// ===== จบส่วนที่ต้องแก้ =====
+
+const list = document.getElementById("list");
+function show(word) {
+  list.textContent = "";
+  const found = scripts.filter(s => (s.name + s.info).toLowerCase().includes(word.toLowerCase()));
+  if (!found.length) list.textContent = "ไม่เจอสคริปต์ ลองคำอื่นดู";
+  for (const s of found) {
+    const el = document.createElement("article");
+    el.innerHTML = "<h2></h2><p></p><pre><code></code></pre><button>คัดลอก</button>";
+    el.querySelector("h2").textContent = s.name;
+    el.querySelector("p").textContent = s.info;
+    el.querySelector("code").textContent = s.code;
+    const btn = el.querySelector("button");
+    btn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(s.code);
+        btn.textContent = "คัดลอกแล้ว";
+      } catch {
+        getSelection().selectAllChildren(el.querySelector("code"));
+        btn.textContent = "กดค้างเพื่อคัดลอก";
+      }
+    };
+    list.append(el);
+  }
+}
+document.getElementById("q").oninput = e => show(e.target.value);
+show("");
+</script>
+</body>
+</html>
